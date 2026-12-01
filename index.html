@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVE'S FEED | Would You Fall for It?</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --bg: #100d19;
+  --panel: #1c1729;
+  --purple: #a78bfa;
+  --pink: #f0a6ca;
+  --gold: #f5ca77;
+  --muted: #aaa1bc;
+  --white: #faf7ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 5%, #302044 0, transparent 35%),
+    radial-gradient(circle at 90% 90%, #29203c 0, transparent 35%),
+    var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--pink); }
+
+header small {
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+main {
+  width: min(760px, 90%);
+  margin: 55px auto;
+}
+
+.screen { display: none; }
+.screen.active { display: block; animation: appear .4s ease; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+  color: var(--pink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 9vw, 76px);
+  line-height: 1.05;
+  margin: 15px 0;
+}
+
+h1 span { color: var(--gold); }
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+}
+
+p {
+  color: #c4bbd2;
+  line-height: 1.8;
+}
+
+.hero {
+  background: linear-gradient(135deg, #332345, #1c1729 65%);
+  border: 1px solid #ffffff20;
+  border-radius: 22px;
+  padding: 42px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "✦";
+  position: absolute;
+  right: 30px;
+  top: 10px;
+  font-size: 130px;
+  color: #f5ca7715;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 25px 0;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0a6ca, #a78bfa);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.profile strong { display: block; }
+.profile small { color: var(--muted); }
+
+.stats {
+  display: flex;
+  gap: 30px;
+  margin: 25px 0;
+}
+
+.stats strong {
+  display: block;
+  font-size: 20px;
+}
+
+.stats small { color: var(--muted); }
+
+button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.primary {
+  background: linear-gradient(90deg, var(--pink), var(--gold));
+  color: #24192b;
+  padding: 16px 27px;
+  border-radius: 10px;
+}
+
+.primary:hover { transform: translateY(-3px); }
+
+.secondary {
+  background: #ffffff0c;
+  color: white;
+  border: 1px solid #ffffff25;
+  padding: 14px 20px;
+  border-radius: 10px;
+}
+
+.secondary:hover {
+  background: #ffffff18;
+  border-color: var(--pink);
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.progress {
+  height: 5px;
+  background: #ffffff18;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 35px;
+}
+
+.progress div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--gold));
+  width: 33%;
+  transition: width .4s;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #ffffff18;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 22px;
+}
+
+.post {
+  background: #292038;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 22px 0;
+}
+
+.post-label {
+  color: var(--pink);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.post h3 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.post p { margin-bottom: 0; }
+
+.choices {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.choice {
+  background: #ffffff08;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  padding: 17px;
+  text-align: left;
+  color: white;
+  line-height: 1.5;
+}
+
+.choice:hover {
+  border-color: var(--pink);
+  background: #f0a6ca12;
+  transform: translateX(4px);
+}
+
+.choice span {
+  color: var(--gold);
+  margin-right: 10px;
+  font-weight: 800;
+}
+
+.feedback {
+  margin-top: 20px;
+  padding: 20px;
+  background: #a78bfa15;
+  border-left: 3px solid var(--purple);
+  border-radius: 7px;
+  display: none;
+}
+
+.feedback.show { display: block; }
+
+.next {
+  margin-top: 20px;
+  display: none;
+}
+
+.result-score {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 65px;
+  margin: 15px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #81778f;
+  font-size: 11px;
+}
+
+@media(max-width:550px) {
+  header { padding: 18px 5%; }
+  main { margin: 35px auto; }
+  .hero { padding: 27px; }
+  .card { padding: 20px; }
+  .stats { gap: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EVE'S <span>FEED.</span></div>
+  <small>THE GEN Z EXPERIENCE</small>
+</header>
+
+<main>
+
+<!-- INTRO SCREEN -->
+<section id="intro" class="screen active">
+  <div class="hero">
+    <div class="tag">A PARADISE LOST REIMAGINING</div>
+    <h1>EVE'S <span>FEED.</span></h1>
+    <h2 style="font-size:25px;margin-top:0">
+      Would You Fall for It?
+    </h2>
+
+    <p>
+      125K followers. A growing finance empire.
+      And one opportunity that could change everything.
+    </p>
+
+    <div class="profile">
+      <div class="avatar">E</div>
+      <div>
+        <strong>Eve (@evevests)</strong>
+        <small>Finance influencer · Entrepreneur · 22</small>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div><strong>125.8K</strong><small>Followers</small></div>
+      <div><strong>89%</strong><small>Engagement</small></div>
+      <div><strong>100%</strong><small>Ambition</small></div>
+    </div>
+
+    <p>
+      You've worked hard to become financially independent.
+      But when the internet starts promising overnight success,
+      will you trust your judgment or give in to temptation?
+    </p>
+
+    <button class="primary" onclick="startGame()">
+      ENTER EVE'S WORLD →
+    </button>
+  </div>
+
+  <p style="text-align:center;font-size:12px">
+    THREE DECISIONS. ONE BIG CONSEQUENCE.
+  </p>
+</section>
+
+<!-- GAME SCREEN -->
+<section id="game" class="screen">
+
+  <div class="topline">
+    <span id="level">LEVEL 01 / 03</span>
+    <span id="score">JUDGMENT: 0</span>
+  </div>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <div class="tag" id="chapter">THE TEMPTATION</div>
+  <h2 id="question">The opportunity.</h2>
+
+  <div class="profile">
+    <div class="avatar">E</div>
+    <div>
+      <strong>Eve (@evevests)</strong>
+      <small>Just now · Public post</small>
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="post-label" id="postLabel">TRENDING ON FINANCE TIKTOK</div>
+    <h3 id="postTitle"></h3>
+    <p id="story"></p>
+  </div>
+
+  <p><strong>What's your move?</strong></p>
+
+  <div class="choices" id="choices"></div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <button class="primary next" id="next" onclick="nextLevel()">
+    NEXT →
+  </button>
+
+</section>
+
+<!-- END SCREEN -->
+<section id="result" class="screen">
+  <div class="hero">
+    <div class="tag">YOUR STORY HAS ENDED</div>
+    <h1>THE <span>VERDICT.</span></h1>
+    <p>Your decisions have shaped Eve's journey.</p>
+
+    <div class="result-score" id="finalScore">0/3</div>
+    <strong>Responsible decisions</strong>
+
+    <h2 id="endingTitle"></h2>
+    <p id="endingText"></p>
+
+    <button class="primary" onclick="restartGame()">
+      PLAY AGAIN ↻
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="tag">BEYOND THE SCREEN</div>
+    <h2>Back to Paradise Lost.</h2>
+    <p>
+      In John Milton's <em>Paradise Lost</em>, Eve's curiosity
+      and desire for knowledge contribute to her decision
+      to eat the forbidden fruit.
+    </p>
+    <p>
+      Our modern Eve faces a similar temptation:
+      the promise of success, independence, and something
+      that seems too good to pass up.
+    </p>
+    <p>
+      Both versions explore the tension between ambition,
+      free will, temptation, and personal accountability.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="tag">CHARACTER PROFILE</div>
+    <h2>Meet Gen Z Eve.</h2>
+    <p>
+      <strong>Curious:</strong> Constantly researching trends
+      and opportunities.
+    </p>
+    <p>
+      <strong>Independent:</strong> Hates relying on anyone
+      financially.
+    </p>
+    <p>
+      <strong>Ambitious:</strong> Wants to build her own
+      financial empire.
+    </p>
+    <p>
+      <strong>Introspective:</strong> Reflects on the impact
+      of her decisions.
+    </p>
+    <p>
+      <strong>Overconfident:</strong> Sometimes believes
+      she can recognize every opportunity.
+    </p>
+    <p>
+      <strong>Influential:</strong> Her followers look to her
+      for financial guidance.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  EVE'S FEED · A MODERN REIMAGINING OF PARADISE LOST
+</footer>
+
+<script>
+
+const levels = [
+{
+  chapter: "LEVEL 01 · THE TEMPTATION",
+  title: "The too-good-to-be-true opportunity.",
+  label: "TRENDING INVESTMENT",
+  story: "A creator with millions of followers is promoting a new online investment. They claim early users could make huge returns almost overnight. The comments are filled with people saying they're getting rich. Eve's curious, and she doesn't want to miss out.",
+  choices: [
+    {
+      text: "Invest immediately. Everyone online is talking about it!",
+      score: 0,
+      feedback: "The hype got to you. Eve let the fear of missing out overpower her judgment. Just like the forbidden fruit, the opportunity looked irresistible."
+    },
+    {
+      text: "Research the company, its risks, and independent reviews first.",
+      score: 1,
+      feedback: "Smart move. Eve's curiosity works in her favor when she takes time to investigate instead of blindly following the crowd."
+    },
+    {
+      text: "Ask the influencer for proof before making a decision.",
+      score: 1,
+      feedback: "Good instinct. Eve understands that popularity doesn't automatically make someone trustworthy."
+    }
+  ]
+},
+{
+  chapter: "LEVEL 02 · THE PRESSURE",
+  title: "Your followers are watching.",
+  label: "YOUR NEXT TIKTOK",
+  story: "Eve's followers keep asking her to promote the trending investment. A company even offers her money for a sponsored post. She hasn't fully verified the opportunity, but the deal could grow her platform and income.",
+  choices: [
+    {
+      text: "Accept the sponsorship. The money and exposure are worth it.",
+      score: 0,
+      feedback: "Eve's ambition starts clouding her judgment. She risks her reputation for quick success and could influence thousands of people to make the same mistake."
+    },
+    {
+      text: "Decline until I can independently verify the opportunity.",
+      score: 1,
+      feedback: "Eve puts her credibility before a quick paycheck. She recognizes that having influence means being accountable for what she promotes."
+    },
+    {
+      text: "Make the post, but tell everyone to do their own research.",
+      score: 0,
+      feedback: "A disclaimer doesn't replace responsibility. Eve is still using her influence to promote something she hasn't verified."
+    }
+  ]
+},
+{
+  chapter: "LEVEL 03 · THE DECISION",
+  title: "The final temptation.",
+  label: "BREAKING NEWS",
+  story: "Eve discovers that the investment has several warning signs. Some reviews question its legitimacy, and the company won't clearly explain how it works. However, the platform is still trending, and Eve is convinced she can handle the risk.",
+  choices: [
+    {
+      text: "Ignore the warnings. I know what I'm doing.",
+      score: 0,
+      feedback: "Overconfidence wins. Eve believes she's above the risks, even when the evidence tells her otherwise."
+    },
+    {
+      text: "Step away, investigate further, and warn my followers.",
+      score: 1,
+      feedback: "Eve chooses accountability over temptation. She recognizes that independence means owning her decisions, not ignoring their consequences."
+    },
+    {
+      text: "Wait and see what happens to everyone else first.",
+      score: 0,
+      feedback: "Eve avoids making a responsible decision and relies on others to determine the outcome. Her curiosity hasn't turned into good judgment."
+    }
+  ]
+}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function startGame() {
+  current = 0;
+  score = 0;
+  showScreen("game");
+  loadLevel();
+}
+
+function loadLevel() {
+  answered = false;
+  const level = levels[current];
+
+  document.getElementById("level").textContent =
+    `LEVEL 0${current + 1} / 03`;
+
+  document.getElementById("score").textContent =
+    `JUDGMENT: ${score}`;
+
+  document.getElementById("bar").style.width =
+    `${((current + 1) / 3) * 100}%`;
+
+  document.getElementById("chapter").textContent =
+    level.chapter;
+
+  document.getElementById("question").textContent =
+    level.title;
+
+  document.getElementById("postLabel").textContent =
+    level.label;
+
+  document.getElementById("postTitle").textContent =
+    level.title;
+
+  document.getElementById("story").textContent =
+    level.story;
+
+  document.getElementById("feedback").classList.remove("show");
+  document.getElementById("next").style.display = "none";
+
+  const choices = document.getElementById("choices");
+  choices.innerHTML = "";
+
+  level.choices.forEach((choice, i) => {
+    const button = document.createElement("button");
+    button.className = "choice";
+    button.innerHTML =
+      `<span>${String.fromCharCode(65 + i)}.</span> ${choice.text}`;
+
+    button.onclick = () => selectChoice(choice);
+    choices.appendChild(button);
+  });
+}
+
+function selectChoice(choice) {
+  if (answered) return;
+  answered = true;
+
+  score += choice.score;
+
+  document.getElementById("score").textContent =
+    `JUDGMENT: ${score}`;
+
+  const feedback = document.getElementById("feedback");
+  feedback.textContent = choice.feedback;
+  feedback.classList.add("show");
+
+  document.querySelectorAll(".choice").forEach(button => {
+    button.disabled = true;
+    button.style.opacity = ".55";
+    button.style.cursor = "default";
+  });
+
+  const next = document.getElementById("next");
+  next.style.display = "inline-block";
+
+  next.textContent =
+    current === 2 ? "SEE YOUR RESULTS →" : "NEXT LEVEL →";
+}
+
+function nextLevel() {
+  current++;
+
+  if (current < levels.length) {
+    loadLevel();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  showScreen("result");
+
+  document.getElementById("finalScore").textContent =
+    `${score}/3`;
+
+  let title, text;
+
+  if (score === 3) {
+    title = "The Wise Influencer.";
+    text = "Eve remained curious and ambitious without letting temptation control her decisions. She understood that true independence requires responsibility. Unlike the original Eve, she recognized the warning signs before making her choice.";
+  } else if (score === 2) {
+    title = "The Calculated Risk-Taker.";
+    text = "Eve made some responsible decisions, but her ambition and desire for success occasionally clouded her judgment. She learned that even one impulsive decision can have consequences.";
+  } else if (score === 1) {
+    title = "The Temptation Got You.";
+    text = "Eve struggled to balance independence and ambition with accountability. The promise of success was difficult to resist, showing how easily curiosity can turn into temptation.";
+  } else {
+    title = "The Forbidden Opportunity.";
+    text = "Eve let overconfidence and the desire for quick success take control. Much like her original counterpart, she struggled to consider the consequences of her choices before acting.";
+  }
+
+  document.getElementById("endingTitle").textContent = title;
+  document.getElementById("endingText").textContent = text;
+}
+
+function restartGame() {
+  startGame();
+}
+
+</script>
+</body>
+</html>
