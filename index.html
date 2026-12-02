@@ -3,668 +3,470 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EVE'S FEED | Would You Fall for It?</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVA — The Cost of Ambition</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 
 :root {
-  --bg: #100d19;
-  --panel: #1c1729;
-  --purple: #a78bfa;
-  --pink: #f0a6ca;
-  --gold: #f5ca77;
-  --muted: #aaa1bc;
-  --white: #faf7ff;
+  --bg:#100e14;
+  --panel:#1b1721;
+  --panel2:#25202c;
+  --pink:#ed9fc5;
+  --gold:#e8c17a;
+  --text:#f8f3fa;
+  --muted:#a89eae;
+  --red:#e98282;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(circle at 15% 5%, #302044 0, transparent 35%),
-    radial-gradient(circle at 90% 90%, #29203c 0, transparent 35%),
-    var(--bg);
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-  min-height: 100vh;
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'DM Sans',sans-serif;
 }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px 7%;
-  border-bottom: 1px solid #ffffff15;
+button{font:inherit;cursor:pointer}
+header{
+ height:65px;padding:0 6%;display:flex;
+ align-items:center;justify-content:space-between;
+ border-bottom:1px solid #ffffff17;
+ position:sticky;top:0;background:#100e14f5;
+ z-index:5;
 }
-
-.logo {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 2px;
+.logo{font-size:20px;font-weight:800;letter-spacing:3px}
+.logo span{color:var(--pink)}
+.live{font-size:10px;color:#a7d4a8;letter-spacing:2px}
+.layout{
+ max-width:1100px;margin:35px auto;padding:0 20px;
+ display:grid;grid-template-columns:235px 1fr;gap:24px;
 }
-
-.logo span { color: var(--pink); }
-
-header small {
-  color: var(--muted);
-  letter-spacing: 2px;
-  font-size: 10px;
+nav,.panel,.profile{
+ background:var(--panel);border:1px solid #ffffff14;
+ border-radius:15px;
 }
-
-main {
-  width: min(760px, 90%);
-  margin: 55px auto;
+nav{padding:20px;height:max-content;position:sticky;top:85px}
+.nav-title{font-size:10px;color:var(--muted);letter-spacing:2px;margin:8px 0 15px}
+.navbtn{
+ width:100%;padding:13px 12px;background:transparent;
+ color:var(--muted);border:0;border-radius:9px;
+ text-align:left;margin:3px 0;font-size:13px;
 }
-
-.screen { display: none; }
-.screen.active { display: block; animation: appear .4s ease; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+.navbtn:hover,.navbtn.active{background:#ed9fc518;color:var(--pink)}
+.content{min-width:0}
+.view{display:none;animation:fade .3s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.profile{padding:24px;margin-bottom:20px}
+.hero{
+ display:flex;align-items:center;gap:20px;
 }
-
-.tag {
-  color: var(--pink);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
+.avatar{
+ width:78px;height:78px;border-radius:50%;
+ display:grid;place-items:center;font-size:32px;
+ background:linear-gradient(135deg,#ed9fc5,#a18ad0);
+ color:#251725;font-weight:800;
 }
-
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(44px, 9vw, 76px);
-  line-height: 1.05;
-  margin: 15px 0;
+h1,h2,h3,p{margin-top:0}
+h1{font-family:'Playfair Display',serif;font-size:36px;margin-bottom:5px}
+h2{font-family:'Playfair Display',serif;font-size:28px}
+h3{font-size:16px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.stats{display:flex;gap:35px;margin-top:22px}
+.stats strong{display:block;font-size:19px}
+.stats span{font-size:11px;color:var(--muted)}
+.bio{font-size:13px;line-height:1.7;margin-top:18px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 15px}
+.section-head h2{margin:0}
+.tag{font-size:10px;letter-spacing:2px;color:var(--pink);font-weight:700}
+.post,.item{
+ background:var(--panel);border:1px solid #ffffff14;
+ border-radius:13px;padding:20px;margin-bottom:15px;
 }
-
-h1 span { color: var(--gold); }
-
-h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 35px;
+.post{cursor:pointer;transition:.2s}
+.post:hover{border-color:#ed9fc570;transform:translateY(-2px)}
+.posttop{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.mini{
+ width:35px;height:35px;border-radius:50%;
+ background:linear-gradient(135deg,#ed9fc5,#a18ad0);
+ display:grid;place-items:center;color:#211725;font-weight:800;
 }
-
-p {
-  color: #c4bbd2;
-  line-height: 1.8;
+.postvisual{
+ height:170px;border-radius:10px;margin:12px 0;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+ background:linear-gradient(135deg,#35253e,#171420);
+ font-family:'Playfair Display',serif;font-size:27px;
+ color:#f4d4df;
 }
-
-.hero {
-  background: linear-gradient(135deg, #332345, #1c1729 65%);
-  border: 1px solid #ffffff20;
-  border-radius: 22px;
-  padding: 42px;
-  position: relative;
-  overflow: hidden;
+.post p{font-size:13px;line-height:1.7;color:#c9c0ce}
+.actions{display:flex;gap:18px;color:var(--muted);font-size:12px;margin-top:15px}
+.item{cursor:pointer;transition:.2s}
+.item:hover{border-color:var(--pink)}
+.item p{font-size:13px;line-height:1.7;color:#c9c0ce;margin-bottom:0}
+.date{font-size:10px;color:var(--pink);letter-spacing:1px;margin-bottom:9px}
+.message{
+ padding:13px 15px;border-radius:13px;margin:10px 0;
+ max-width:85%;font-size:13px;line-height:1.6;
+ background:#302839;color:#eee;
 }
-
-.hero::after {
-  content: "✦";
-  position: absolute;
-  right: 30px;
-  top: 10px;
-  font-size: 130px;
-  color: #f5ca7715;
+.message.me{margin-left:auto;background:#493044}
+.chat{padding:20px;background:var(--panel);border-radius:14px;margin-bottom:14px}
+.chat button{width:100%;background:transparent;color:var(--text);border:0;text-align:left}
+.chatwindow{display:none;padding-top:15px;border-top:1px solid #ffffff15;margin-top:15px}
+.chatwindow.open{display:block}
+.note{
+ padding:24px;background:#292331;border-left:3px solid var(--gold);
+ border-radius:5px;margin:15px 0;
 }
-
-.profile {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin: 25px 0;
+.note p{font-family:'Playfair Display',serif;font-size:19px;line-height:1.8}
+.red{color:var(--red)}
+.gold{color:var(--gold)}
+.pink{color:var(--pink)}
+button.reveal{
+ background:#ed9fc5;color:#211725;border:0;
+ border-radius:8px;padding:12px 17px;font-weight:700;
 }
-
-.avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #f0a6ca, #a78bfa);
-  display: grid;
-  place-items: center;
-  font-size: 23px;
+button.reveal:hover{background:#f6bad7}
+.hidden{display:none}
+.modal{
+ position:fixed;inset:0;background:#000c;z-index:10;
+ display:none;align-items:center;justify-content:center;padding:20px;
 }
-
-.profile strong { display: block; }
-.profile small { color: var(--muted); }
-
-.stats {
-  display: flex;
-  gap: 30px;
-  margin: 25px 0;
+.modal.open{display:flex}
+.modalbox{
+ max-width:550px;width:100%;max-height:85vh;overflow:auto;
+ background:#211b29;border:1px solid #ffffff25;
+ padding:28px;border-radius:16px;
 }
-
-.stats strong {
-  display: block;
-  font-size: 20px;
-}
-
-.stats small { color: var(--muted); }
-
-button {
-  border: 0;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-.primary {
-  background: linear-gradient(90deg, var(--pink), var(--gold));
-  color: #24192b;
-  padding: 16px 27px;
-  border-radius: 10px;
-}
-
-.primary:hover { transform: translateY(-3px); }
-
-.secondary {
-  background: #ffffff0c;
-  color: white;
-  border: 1px solid #ffffff25;
-  padding: 14px 20px;
-  border-radius: 10px;
-}
-
-.secondary:hover {
-  background: #ffffff18;
-  border-color: var(--pink);
-}
-
-.topline {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-
-.progress {
-  height: 5px;
-  background: #ffffff18;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 35px;
-}
-
-.progress div {
-  height: 100%;
-  background: linear-gradient(90deg, var(--pink), var(--gold));
-  width: 33%;
-  transition: width .4s;
-}
-
-.card {
-  background: var(--panel);
-  border: 1px solid #ffffff18;
-  border-radius: 18px;
-  padding: 28px;
-  margin-top: 22px;
-}
-
-.post {
-  background: #292038;
-  border-radius: 14px;
-  padding: 20px;
-  margin: 22px 0;
-}
-
-.post-label {
-  color: var(--pink);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.post h3 {
-  font-size: 23px;
-  margin: 12px 0;
-}
-
-.post p { margin-bottom: 0; }
-
-.choices {
-  display: grid;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.choice {
-  background: #ffffff08;
-  border: 1px solid #ffffff20;
-  border-radius: 12px;
-  padding: 17px;
-  text-align: left;
-  color: white;
-  line-height: 1.5;
-}
-
-.choice:hover {
-  border-color: var(--pink);
-  background: #f0a6ca12;
-  transform: translateX(4px);
-}
-
-.choice span {
-  color: var(--gold);
-  margin-right: 10px;
-  font-weight: 800;
-}
-
-.feedback {
-  margin-top: 20px;
-  padding: 20px;
-  background: #a78bfa15;
-  border-left: 3px solid var(--purple);
-  border-radius: 7px;
-  display: none;
-}
-
-.feedback.show { display: block; }
-
-.next {
-  margin-top: 20px;
-  display: none;
-}
-
-.result-score {
-  font-family: 'Playfair Display', serif;
-  color: var(--gold);
-  font-size: 65px;
-  margin: 15px 0;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #81778f;
-  font-size: 11px;
-}
-
-@media(max-width:550px) {
-  header { padding: 18px 5%; }
-  main { margin: 35px auto; }
-  .hero { padding: 27px; }
-  .card { padding: 20px; }
-  .stats { gap: 20px; }
+.close{float:right;background:none;border:0;color:white;font-size:24px}
+footer{text-align:center;color:#766d7d;font-size:10px;padding:35px}
+@media(max-width:700px){
+ .layout{grid-template-columns:1fr;margin-top:15px}
+ nav{position:static;display:flex;overflow-x:auto;gap:4px;padding:9px}
+ .nav-title{display:none}
+ .navbtn{white-space:nowrap;width:auto;padding:12px}
+ .hero{align-items:flex-start}
+ .stats{gap:22px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">EVE'S <span>FEED.</span></div>
-  <small>THE GEN Z EXPERIENCE</small>
+ <div class="logo">EVA<span>.</span></div>
+ <div class="live">● ACTIVE NOW</div>
 </header>
 
-<main>
+<div class="layout">
 
-<!-- INTRO SCREEN -->
-<section id="intro" class="screen active">
+<nav>
+ <div class="nav-title">EVA'S WORLD</div>
+ <button class="navbtn active" onclick="show('profile',this)">◉ Profile</button>
+ <button class="navbtn" onclick="show('feed',this)">▤ Social Feed</button>
+ <button class="navbtn" onclick="show('messages',this)">✉ Messages <span class="pink">3</span></button>
+ <button class="navbtn" onclick="show('journal',this)">▧ Private Journal</button>
+ <button class="navbtn" onclick="show('deleted',this)">⌫ Deleted Content</button>
+ <button class="navbtn" onclick="show('evidence',this)">◈ The Truth</button>
+ <div class="nav-title" style="margin-top:25px">ACCOUNT</div>
+ <div class="muted small">Eva's digital footprint</div>
+</nav>
+
+<div class="content">
+
+<!-- PROFILE -->
+<section id="profile" class="view active">
+ <div class="profile">
   <div class="hero">
-    <div class="tag">A PARADISE LOST REIMAGINING</div>
-    <h1>EVE'S <span>FEED.</span></h1>
-    <h2 style="font-size:25px;margin-top:0">
-      Would You Fall for It?
-    </h2>
-
-    <p>
-      125K followers. A growing finance empire.
-      And one opportunity that could change everything.
-    </p>
-
-    <div class="profile">
-      <div class="avatar">E</div>
-      <div>
-        <strong>Eve (@evevests)</strong>
-        <small>Finance influencer · Entrepreneur · 22</small>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div><strong>125.8K</strong><small>Followers</small></div>
-      <div><strong>89%</strong><small>Engagement</small></div>
-      <div><strong>100%</strong><small>Ambition</small></div>
-    </div>
-
-    <p>
-      You've worked hard to become financially independent.
-      But when the internet starts promising overnight success,
-      will you trust your judgment or give in to temptation?
-    </p>
-
-    <button class="primary" onclick="startGame()">
-      ENTER EVE'S WORLD →
-    </button>
+   <div class="avatar">E</div>
+   <div>
+    <h1>Eva</h1>
+    <div class="muted small">@evavests · Finance creator</div>
+    <div class="pink small" style="margin-top:8px">Verified Creator ✓</div>
+   </div>
   </div>
-
-  <p style="text-align:center;font-size:12px">
-    THREE DECISIONS. ONE BIG CONSEQUENCE.
-  </p>
+  <div class="stats">
+   <div><strong>218.4K</strong><span>Followers</span></div>
+   <div><strong>94</strong><span>Following</span></div>
+   <div><strong>87</strong><span>Posts</span></div>
+  </div>
+  <div class="bio">
+   Helping you build generational wealth ✧<br>
+   Financial freedom is the goal.<br>
+   CEO of my own future. 💸<br>
+   Collaborations: business@evavests.com
+  </div>
+ </div>
+ <div class="section-head">
+  <h2>Welcome to Eva's world.</h2>
+  <span class="tag">PUBLIC PROFILE</span>
+ </div>
+ <div class="item">
+  <div class="date">A NOTE FROM THE ARCHIVE</div>
+  <p>Eva has built a following by presenting herself as a confident, independent finance influencer. Her followers trust her advice. Explore her accounts to discover what happens behind the screen.</p>
+ </div>
+ <div class="post" onclick="show('feed')">
+  <div class="tag">START EXPLORING →</div>
+  <h3>Her latest posts are waiting.</h3>
+  <p>Click here to browse Eva's social media activity.</p>
+ </div>
 </section>
 
-<!-- GAME SCREEN -->
-<section id="game" class="screen">
+<!-- FEED -->
+<section id="feed" class="view">
+ <div class="section-head">
+  <h2>Social Feed</h2><span class="tag">LATEST POSTS</span>
+ </div>
 
-  <div class="topline">
-    <span id="level">LEVEL 01 / 03</span>
-    <span id="score">JUDGMENT: 0</span>
-  </div>
+ <div class="post" onclick="openPost(0)">
+  <div class="posttop"><div class="mini">E</div><div><b>Eva</b><div class="muted small">@evavests · 2 hours ago</div></div></div>
+  <div class="postvisual">YOUR MONEY.<br>YOUR RULES.</div>
+  <p>Stop waiting for someone to save you. Learn how to build your own future. Financial independence isn't optional. 💸</p>
+  <div class="actions">♡ 24.8K &nbsp; ◯ 1,203 comments &nbsp; ↗ Share</div>
+ </div>
 
-  <div class="progress">
-    <div id="bar"></div>
-  </div>
+ <div class="post" onclick="openPost(1)">
+  <div class="posttop"><div class="mini">E</div><div><b>Eva</b><div class="muted small">@evavests · Yesterday</div></div></div>
+  <div class="postvisual">THE NEXT BIG<br>OPPORTUNITY?</div>
+  <p>I've been researching something BIG. Can't say too much yet, but you guys might want to pay attention. 👀</p>
+  <div class="actions">♡ 31.2K &nbsp; ◯ 2,870 comments &nbsp; ↗ Share</div>
+ </div>
 
-  <div class="tag" id="chapter">THE TEMPTATION</div>
-  <h2 id="question">The opportunity.</h2>
+ <div class="post" onclick="openPost(2)">
+  <div class="posttop"><div class="mini">E</div><div><b>Eva</b><div class="muted small">@evavests · 3 days ago</div></div></div>
+  <div class="postvisual">I'M NOT HERE<br>TO STAY AVERAGE.</div>
+  <p>People will always have something to say when you start doing better than them. Keep going.</p>
+  <div class="actions">♡ 18.1K &nbsp; ◯ 954 comments &nbsp; ↗ Share</div>
+ </div>
+</section>
 
-  <div class="profile">
-    <div class="avatar">E</div>
-    <div>
-      <strong>Eve (@evevests)</strong>
-      <small>Just now · Public post</small>
-    </div>
-  </div>
+<!-- MESSAGES -->
+<section id="messages" class="view">
+ <div class="section-head"><h2>Direct Messages</h2><span class="tag">PRIVATE</span></div>
+ <p class="muted small">Some conversations aren't meant for the public.</p>
 
-  <div class="post">
-    <div class="post-label" id="postLabel">TRENDING ON FINANCE TIKTOK</div>
-    <h3 id="postTitle"></h3>
-    <p id="story"></p>
-  </div>
-
-  <p><strong>What's your move?</strong></p>
-
-  <div class="choices" id="choices"></div>
-
-  <div class="feedback" id="feedback"></div>
-
-  <button class="primary next" id="next" onclick="nextLevel()">
-    NEXT →
+ <div class="chat">
+  <button onclick="toggleChat(0)">
+   <b>💬 Mia (Best Friend)</b><br>
+   <span class="muted small">You've changed lately...</span>
   </button>
+  <div class="chatwindow" id="chat0">
+   <div class="message">Mia: Are you seriously thinking about promoting that investment?</div>
+   <div class="message me">Eva: You don't understand. This could change everything.</div>
+   <div class="message">Mia: You literally told me last week you couldn't verify the company.</div>
+   <div class="message me">Eva: I have 218K people watching me. I can't keep missing opportunities.</div>
+   <div class="message">Mia: Since when does having followers mean you know what you're doing?</div>
+   <div class="message me">Eva: Maybe you're just not ambitious enough.</div>
+  </div>
+ </div>
 
+ <div class="chat">
+  <button onclick="toggleChat(1)">
+   <b>💬 GrowthPeak Partnerships</b><br>
+   <span class="muted small">Sponsorship opportunity</span>
+  </button>
+  <div class="chatwindow" id="chat1">
+   <div class="message">GrowthPeak: We'd love to have you promote our exclusive opportunity.</div>
+   <div class="message me">Eva: I have a few questions about how the returns are calculated.</div>
+   <div class="message">GrowthPeak: Our team can provide promotional materials. We need your post by Friday.</div>
+   <div class="message me">Eva: What happens if people lose money?</div>
+   <div class="message">GrowthPeak: We can discuss the details separately. The compensation is guaranteed once the post goes live.</div>
+  </div>
+ </div>
+
+ <div class="chat">
+  <button onclick="toggleChat(2)">
+   <b>💬 @moneygirl22 (Follower)</b><br>
+   <span class="muted small">Please respond...</span>
+  </button>
+  <div class="chatwindow" id="chat2">
+   <div class="message">Follower: Eva, I trusted your recommendation. I put money into that opportunity and now the platform isn't responding.</div>
+   <div class="message">Follower: You said you researched it. Did you actually know it was risky?</div>
+   <div class="message me">Eva: I never guaranteed anything. You made your own decision.</div>
+   <div class="message">Follower: But you told thousands of us it was worth it.</div>
+   <div class="message me">Eva: I can't be responsible for everyone's choices.</div>
+  </div>
+ </div>
 </section>
 
-<!-- END SCREEN -->
-<section id="result" class="screen">
-  <div class="hero">
-    <div class="tag">YOUR STORY HAS ENDED</div>
-    <h1>THE <span>VERDICT.</span></h1>
-    <p>Your decisions have shaped Eve's journey.</p>
+<!-- JOURNAL -->
+<section id="journal" class="view">
+ <div class="section-head"><h2>Private Journal</h2><span class="tag">NOT FOR PUBLIC VIEW</span></div>
+ <p class="muted small">Personal entries recovered from Eva's notes.</p>
 
-    <div class="result-score" id="finalScore">0/3</div>
-    <strong>Responsible decisions</strong>
+ <div class="note">
+  <div class="date">OCTOBER 12 · 11:48 PM</div>
+  <p>"I hate having to ask anyone for money. I want to know that everything I have is because of me. I don't want to depend on anybody."</p>
+  <span class="muted small">A glimpse into Eva's independence.</span>
+ </div>
 
-    <h2 id="endingTitle"></h2>
-    <p id="endingText"></p>
+ <div class="note">
+  <div class="date">OCTOBER 19 · 1:26 AM</div>
+  <p>"Another influencer just bought a house. Meanwhile, I'm still working for everything. I'm happy for her, obviously. But why does it feel like I'm falling behind?"</p>
+  <span class="muted small">Her ambition becomes comparison.</span>
+ </div>
 
-    <button class="primary" onclick="restartGame()">
-      PLAY AGAIN ↻
-    </button>
-  </div>
+ <div class="note">
+  <div class="date">OCTOBER 24 · 2:14 AM</div>
+  <p>"I've spent six hours researching this opportunity. Some things don't add up. But what if this is the one chance I've been waiting for?"</p>
+  <span class="muted small">The beginning of the temptation.</span>
+ </div>
 
-  <div class="card">
-    <div class="tag">BEYOND THE SCREEN</div>
-    <h2>Back to Paradise Lost.</h2>
-    <p>
-      In John Milton's <em>Paradise Lost</em>, Eve's curiosity
-      and desire for knowledge contribute to her decision
-      to eat the forbidden fruit.
-    </p>
-    <p>
-      Our modern Eve faces a similar temptation:
-      the promise of success, independence, and something
-      that seems too good to pass up.
-    </p>
-    <p>
-      Both versions explore the tension between ambition,
-      free will, temptation, and personal accountability.
-    </p>
-  </div>
-
-  <div class="card">
-    <div class="tag">CHARACTER PROFILE</div>
-    <h2>Meet Gen Z Eve.</h2>
-    <p>
-      <strong>Curious:</strong> Constantly researching trends
-      and opportunities.
-    </p>
-    <p>
-      <strong>Independent:</strong> Hates relying on anyone
-      financially.
-    </p>
-    <p>
-      <strong>Ambitious:</strong> Wants to build her own
-      financial empire.
-    </p>
-    <p>
-      <strong>Introspective:</strong> Reflects on the impact
-      of her decisions.
-    </p>
-    <p>
-      <strong>Overconfident:</strong> Sometimes believes
-      she can recognize every opportunity.
-    </p>
-    <p>
-      <strong>Influential:</strong> Her followers look to her
-      for financial guidance.
-    </p>
-  </div>
+ <div class="note" style="border-color:var(--red)">
+  <div class="date red">OCTOBER 28 · 3:07 AM</div>
+  <p>"I know people are questioning it. I know the reviews aren't great. But the sponsorship money would pay for everything I've been planning. I can't let another opportunity pass me by."</p>
+  <span class="red small">An important entry.</span>
+ </div>
 </section>
 
-</main>
+<!-- DELETED -->
+<section id="deleted" class="view">
+ <div class="section-head"><h2>Deleted Content</h2><span class="tag red">RECOVERED</span></div>
+ <p class="muted small">Posts and comments that disappeared from Eva's public profile.</p>
+
+ <div class="item">
+  <div class="date">DELETED COMMENT · 10:32 AM</div>
+  <p>"I asked you about the risks and you blocked me. Why are you deleting everyone's questions?"</p>
+  <p class="red small" style="margin-top:12px">Status: Removed by Eva</p>
+ </div>
+
+ <div class="item">
+  <div class="date">DELETED STORY · 11:06 AM</div>
+  <p>"Guys, I honestly haven't been able to verify everything about this company yet. Please be careful."</p>
+  <p class="red small" style="margin-top:12px">Status: Deleted after 4 minutes</p>
+ </div>
+
+ <div class="item">
+  <div class="date">DELETED POST · 6:44 PM</div>
+  <p>"I don't want people thinking I recommended something without doing my research. I did my best with the information available."</p>
+  <p class="red small" style="margin-top:12px">Status: Removed</p>
+ </div>
+</section>
+
+<!-- TRUTH -->
+<section id="evidence" class="view">
+ <div class="section-head"><h2>The Truth</h2><span class="tag red">FINAL REVEAL</span></div>
+
+ <div class="item">
+  <div class="date">THE TIMELINE</div>
+  <p>Eva's public image and private behavior tell two different stories.</p>
+ </div>
+
+ <div class="item">
+  <div class="date">01 · THE PUBLIC IMAGE</div>
+  <h3>Financial independence.</h3>
+  <p>Eva built her brand around responsibility, self-reliance, and making informed financial decisions.</p>
+ </div>
+
+ <div class="item">
+  <div class="date">02 · THE PRIVATE REALITY</div>
+  <h3>She saw the warning signs.</h3>
+  <p>Her journal and private messages show that she had doubts about the opportunity before promoting it.</p>
+ </div>
+
+ <div class="item">
+  <div class="date">03 · THE CONSEQUENCES</div>
+  <h3>Her followers trusted her.</h3>
+  <p>People acted on her recommendation. When they questioned her, she avoided responsibility and removed criticism.</p>
+ </div>
+
+ <div class="item" style="border-color:#e9828270">
+  <div class="tag red">THE FINAL PIECE</div>
+  <h2>What did Eva actually want?</h2>
+  <p>Not simply financial freedom. She wanted the appearance of success, the recognition, and the feeling of being ahead of everyone else.</p>
+  <button class="reveal" onclick="revealEnding()">UNLOCK FINAL MESSAGE →</button>
+  <div id="ending" class="hidden">
+   <div class="note" style="margin-top:20px">
+    <div class="date red">EVA'S UNSENT DRAFT</div>
+    <p>"I told everyone to do their own research. I told them to be responsible. But I didn't follow my own advice."</p>
+    <p>"I wanted to be the person everyone looked up to. I just didn't think about what would happen if they actually trusted me."</p>
+   </div>
+
+   <h2 class="gold">The forbidden fruit, reimagined.</h2>
+   <p>In <i>Paradise Lost</i>, Eve is tempted by the promise of knowledge and the possibility of becoming greater. Her curiosity and desire for independence influence her decision to eat the forbidden fruit.</p>
+   <p>Eva faces a modern version of that temptation: wealth, recognition, and financial independence. She sees the warning signs, but her ambition and overconfidence make it difficult to turn away.</p>
+   <p>Both characters reveal how the desire for something more can interfere with judgment, and how personal choices carry consequences.</p>
+   <h2 class="pink">How much is ambition worth?</h2>
+  </div>
+ </div>
+</section>
+
+</div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+ <div class="modalbox">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
 
 <footer>
-  EVE'S FEED · A MODERN REIMAGINING OF PARADISE LOST
+ EVA · THE COST OF AMBITION<br>
+A MODERN REIMAGINING OF JOHN MILTON'S PARADISE LOST
 </footer>
 
 <script>
-
-const levels = [
+function show(id,button){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ else{
+  const match=[...document.querySelectorAll('.navbtn')].find(b=>b.getAttribute('onclick')?.includes("'"+id+"'"));
+  if(match)match.classList.add('active');
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleChat(n){
+ document.getElementById('chat'+n).classList.toggle('open');
+}
+const postData=[
 {
-  chapter: "LEVEL 01 · THE TEMPTATION",
-  title: "The too-good-to-be-true opportunity.",
-  label: "TRENDING INVESTMENT",
-  story: "A creator with millions of followers is promoting a new online investment. They claim early users could make huge returns almost overnight. The comments are filled with people saying they're getting rich. Eve's curious, and she doesn't want to miss out.",
-  choices: [
-    {
-      text: "Invest immediately. Everyone online is talking about it!",
-      score: 0,
-      feedback: "The hype got to you. Eve let the fear of missing out overpower her judgment. Just like the forbidden fruit, the opportunity looked irresistible."
-    },
-    {
-      text: "Research the company, its risks, and independent reviews first.",
-      score: 1,
-      feedback: "Smart move. Eve's curiosity works in her favor when she takes time to investigate instead of blindly following the crowd."
-    },
-    {
-      text: "Ask the influencer for proof before making a decision.",
-      score: 1,
-      feedback: "Good instinct. Eve understands that popularity doesn't automatically make someone trustworthy."
-    }
-  ]
+ title:"YOUR MONEY. YOUR RULES.",
+ body:"Stop waiting for someone to save you. Learn how to build your own future. Financial independence isn't optional.",
+ comments:[
+ "You're literally the reason I started budgeting!",
+ "Love your content Eva!",
+ "This is the advice more people need."
+ ]
 },
 {
-  chapter: "LEVEL 02 · THE PRESSURE",
-  title: "Your followers are watching.",
-  label: "YOUR NEXT TIKTOK",
-  story: "Eve's followers keep asking her to promote the trending investment. A company even offers her money for a sponsored post. She hasn't fully verified the opportunity, but the deal could grow her platform and income.",
-  choices: [
-    {
-      text: "Accept the sponsorship. The money and exposure are worth it.",
-      score: 0,
-      feedback: "Eve's ambition starts clouding her judgment. She risks her reputation for quick success and could influence thousands of people to make the same mistake."
-    },
-    {
-      text: "Decline until I can independently verify the opportunity.",
-      score: 1,
-      feedback: "Eve puts her credibility before a quick paycheck. She recognizes that having influence means being accountable for what she promotes."
-    },
-    {
-      text: "Make the post, but tell everyone to do their own research.",
-      score: 0,
-      feedback: "A disclaimer doesn't replace responsibility. Eve is still using her influence to promote something she hasn't verified."
-    }
-  ]
+ title:"THE NEXT BIG OPPORTUNITY?",
+ body:"I've been researching something BIG. Can't say too much yet, but you guys might want to pay attention.",
+ comments:[
+ "Is this the investment you were talking about?",
+ "Please tell us if it's actually legitimate.",
+ "Eva, I trust you with this stuff!"
+ ]
 },
 {
-  chapter: "LEVEL 03 · THE DECISION",
-  title: "The final temptation.",
-  label: "BREAKING NEWS",
-  story: "Eve discovers that the investment has several warning signs. Some reviews question its legitimacy, and the company won't clearly explain how it works. However, the platform is still trending, and Eve is convinced she can handle the risk.",
-  choices: [
-    {
-      text: "Ignore the warnings. I know what I'm doing.",
-      score: 0,
-      feedback: "Overconfidence wins. Eve believes she's above the risks, even when the evidence tells her otherwise."
-    },
-    {
-      text: "Step away, investigate further, and warn my followers.",
-      score: 1,
-      feedback: "Eve chooses accountability over temptation. She recognizes that independence means owning her decisions, not ignoring their consequences."
-    },
-    {
-      text: "Wait and see what happens to everyone else first.",
-      score: 0,
-      feedback: "Eve avoids making a responsible decision and relies on others to determine the outcome. Her curiosity hasn't turned into good judgment."
-    }
-  ]
+ title:"I'M NOT HERE TO STAY AVERAGE.",
+ body:"People will always have something to say when you start doing better than them. Keep going.",
+ comments:[
+ "The motivation I needed today.",
+ "You're so inspiring.",
+ "Do you ever feel like you're doing too much just to keep up?"
+ ]
 }
 ];
-
-let current = 0;
-let score = 0;
-let answered = false;
-
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(s => {
-    s.classList.remove("active");
-  });
-  document.getElementById(id).classList.add("active");
+function openPost(n){
+ const p=postData[n];
+ document.getElementById('modalContent').innerHTML=
+ `<div class="tag">EVA'S SOCIAL FEED</div>
+ <h2>${p.title}</h2>
+ <p>${p.body}</p>
+ <hr style="border-color:#ffffff20">
+ <h3>Comments</h3>`+
+ p.comments.map(c=>`<div class="item"><p>${c}</p></div>`).join('')+
+ `<p class="muted small">End of public comments.</p>`;
+ document.getElementById('modal').classList.add('open');
 }
-
-function startGame() {
-  current = 0;
-  score = 0;
-  showScreen("game");
-  loadLevel();
+function closeModal(){
+ document.getElementById('modal').classList.remove('open');
 }
-
-function loadLevel() {
-  answered = false;
-  const level = levels[current];
-
-  document.getElementById("level").textContent =
-    `LEVEL 0${current + 1} / 03`;
-
-  document.getElementById("score").textContent =
-    `JUDGMENT: ${score}`;
-
-  document.getElementById("bar").style.width =
-    `${((current + 1) / 3) * 100}%`;
-
-  document.getElementById("chapter").textContent =
-    level.chapter;
-
-  document.getElementById("question").textContent =
-    level.title;
-
-  document.getElementById("postLabel").textContent =
-    level.label;
-
-  document.getElementById("postTitle").textContent =
-    level.title;
-
-  document.getElementById("story").textContent =
-    level.story;
-
-  document.getElementById("feedback").classList.remove("show");
-  document.getElementById("next").style.display = "none";
-
-  const choices = document.getElementById("choices");
-  choices.innerHTML = "";
-
-  level.choices.forEach((choice, i) => {
-    const button = document.createElement("button");
-    button.className = "choice";
-    button.innerHTML =
-      `<span>${String.fromCharCode(65 + i)}.</span> ${choice.text}`;
-
-    button.onclick = () => selectChoice(choice);
-    choices.appendChild(button);
-  });
+function revealEnding(){
+ document.getElementById('ending').classList.remove('hidden');
+ document.querySelector('#evidence .reveal').style.display='none';
 }
-
-function selectChoice(choice) {
-  if (answered) return;
-  answered = true;
-
-  score += choice.score;
-
-  document.getElementById("score").textContent =
-    `JUDGMENT: ${score}`;
-
-  const feedback = document.getElementById("feedback");
-  feedback.textContent = choice.feedback;
-  feedback.classList.add("show");
-
-  document.querySelectorAll(".choice").forEach(button => {
-    button.disabled = true;
-    button.style.opacity = ".55";
-    button.style.cursor = "default";
-  });
-
-  const next = document.getElementById("next");
-  next.style.display = "inline-block";
-
-  next.textContent =
-    current === 2 ? "SEE YOUR RESULTS →" : "NEXT LEVEL →";
-}
-
-function nextLevel() {
-  current++;
-
-  if (current < levels.length) {
-    loadLevel();
-  } else {
-    showResults();
-  }
-}
-
-function showResults() {
-  showScreen("result");
-
-  document.getElementById("finalScore").textContent =
-    `${score}/3`;
-
-  let title, text;
-
-  if (score === 3) {
-    title = "The Wise Influencer.";
-    text = "Eve remained curious and ambitious without letting temptation control her decisions. She understood that true independence requires responsibility. Unlike the original Eve, she recognized the warning signs before making her choice.";
-  } else if (score === 2) {
-    title = "The Calculated Risk-Taker.";
-    text = "Eve made some responsible decisions, but her ambition and desire for success occasionally clouded her judgment. She learned that even one impulsive decision can have consequences.";
-  } else if (score === 1) {
-    title = "The Temptation Got You.";
-    text = "Eve struggled to balance independence and ambition with accountability. The promise of success was difficult to resist, showing how easily curiosity can turn into temptation.";
-  } else {
-    title = "The Forbidden Opportunity.";
-    text = "Eve let overconfidence and the desire for quick success take control. Much like her original counterpart, she struggled to consider the consequences of her choices before acting.";
-  }
-
-  document.getElementById("endingTitle").textContent = title;
-  document.getElementById("endingText").textContent = text;
-}
-
-function restartGame() {
-  startGame();
-}
-
 </script>
 </body>
 </html>
